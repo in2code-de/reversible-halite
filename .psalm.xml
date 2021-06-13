@@ -13,16 +13,4 @@
             <directory name="vendor" />
         </ignoreFiles>
     </projectFiles>
-
-    <issueHandlers>
-        <UndefinedDocblockClass>
-            <errorLevel type="suppress">
-                <file name="src/Operation/Security/SignatureAssertion.php" />
-                <file name="src/Operation/Encryption/AsymmetricEncryption.php" />
-                <file name="src/Operation/AsymmetricKeys.php" />
-                <file name="src/Exception/InvalidPrivateKeyException.php" />
-                <file name="src/Exception/InvalidPublicKeyException.php" />
-            </errorLevel>
-        </UndefinedDocblockClass>
-    </issueHandlers>
 </psalm>
