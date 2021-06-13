@@ -21,10 +21,10 @@ use function CoStack\Reversible\json_encode_strict;
 
 class AsymmetricSignatureAssertion extends AbstractReversible
 {
-    /** @var SignaturePublicKey */
+    /** @var null|SignaturePublicKey */
     private $publicKey;
 
-    /** @var SignatureSecretKey */
+    /** @var null|SignatureSecretKey */
     private $privateKey;
 
     public function __construct(?string $publicKey = null, ?string $privateKey = null)
@@ -39,10 +39,10 @@ class AsymmetricSignatureAssertion extends AbstractReversible
 
     public function getExecutionClosure(): Closure
     {
-        if (null === $this->privateKey) {
-            throw new MissingPrivateKeyException();
-        }
         return function (string $input): string {
+            if (null === $this->privateKey) {
+                throw new MissingPrivateKeyException();
+            }
             $signature = Crypto::sign($input, $this->privateKey);
             return json_encode_strict([$signature, $input]);
         };
@@ -50,10 +50,10 @@ class AsymmetricSignatureAssertion extends AbstractReversible
 
     public function getReversionClosure(): Closure
     {
-        if (null === $this->publicKey) {
-            throw new MissingPublicKeyException();
-        }
         return function (string $input): string {
+            if (null === $this->publicKey) {
+                throw new MissingPublicKeyException();
+            }
             try {
                 $decoded = json_decode_assoc($input);
             } catch (JsonDecodeException $exception) {

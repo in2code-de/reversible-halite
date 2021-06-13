@@ -33,20 +33,20 @@ class AnonymousAsymmetricEncryption extends AbstractReversible
 
     public function getExecutionClosure(): Closure
     {
-        if (null === $this->theirPublicKey) {
-            throw new MissingPublicKeyException();
-        }
         return function (string $input): string {
+            if (null === $this->theirPublicKey) {
+                throw new MissingPublicKeyException();
+            }
             return Crypto::seal(new HiddenString($input), $this->theirPublicKey);
         };
     }
 
     public function getReversionClosure(): Closure
     {
-        if (null === $this->ourPrivateKey) {
-            throw new MissingPrivateKeyException();
-        }
         return function (string $input): string {
+            if (null === $this->ourPrivateKey) {
+                throw new MissingPrivateKeyException();
+            }
             return Crypto::unseal($input, $this->ourPrivateKey)->getString();
         };
     }
