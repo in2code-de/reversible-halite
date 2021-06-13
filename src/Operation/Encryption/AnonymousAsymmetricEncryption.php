@@ -8,7 +8,6 @@ use Closure;
 use CoStack\Reversible\AbstractReversible;
 use CoStack\Reversible\Exception\MissingPrivateKeyException;
 use CoStack\Reversible\Exception\MissingPublicKeyException;
-use Exception;
 use ParagonIE\Halite\Asymmetric\Crypto;
 use ParagonIE\Halite\Asymmetric\EncryptionPublicKey;
 use ParagonIE\Halite\Asymmetric\EncryptionSecretKey;

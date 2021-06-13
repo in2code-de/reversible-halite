@@ -10,7 +10,6 @@ use CoStack\Reversible\Exception\DecryptionFailedException;
 use CoStack\Reversible\Exception\JsonDecodeException;
 use CoStack\Reversible\Exception\MissingPrivateKeyException;
 use CoStack\Reversible\Exception\MissingPublicKeyException;
-use Exception;
 use ParagonIE\Halite\Asymmetric\Crypto;
 use ParagonIE\Halite\Asymmetric\SignaturePublicKey;
 use ParagonIE\Halite\Asymmetric\SignatureSecretKey;
