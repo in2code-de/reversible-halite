@@ -238,11 +238,11 @@ class AsymmetricSignatureAssertionTest extends TestCase
      */
     public function testAsymmetricSignatureAssertionThrowsExceptionIsThePublicKeyForEncryptionIsMissing(): void
     {
-        $asymmetricSignatureAssertion = new AsymmetricSignatureAssertion();
+        $assertion = new AsymmetricSignatureAssertion();
 
         $this->expectException(MissingPrivateKeyException::class);
 
-        $asymmetricSignatureAssertion->execute('foo');
+        $assertion->execute('foo');
     }
 
     /**
@@ -252,10 +252,10 @@ class AsymmetricSignatureAssertionTest extends TestCase
      */
     public function testAsymmetricSignatureAssertionThrowsExceptionIsThePrivateKeyForDecryptionIsMissing(): void
     {
-        $asymmetricSignatureAssertion = new AsymmetricSignatureAssertion();
+        $assertion = new AsymmetricSignatureAssertion();
 
         $this->expectException(MissingPublicKeyException::class);
 
-        $asymmetricSignatureAssertion->reverse('foo');
+        $assertion->reverse('foo');
     }
 }

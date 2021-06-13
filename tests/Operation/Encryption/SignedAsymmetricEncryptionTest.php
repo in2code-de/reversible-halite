@@ -18,21 +18,21 @@ class SignedAsymmetricEncryptionTest extends TestCase
         $ourKeyPair = KeyFactory::generateSignatureKeyPair();
         $theirKeyPair = KeyFactory::generateSignatureKeyPair();
 
-        $signedAsymmetricEncryption = new SignedAsymmetricEncryption(
+        $encryption = new SignedAsymmetricEncryption(
             $ourKeyPair->getSecretKey()->getRawKeyMaterial(),
             $theirKeyPair->getPublicKey()->getRawKeyMaterial()
         );
 
         $string = 'My super secret string';
 
-        $intermediate = $signedAsymmetricEncryption->execute($string);
+        $intermediate = $encryption->execute($string);
 
-        $signedAsymmetricEncryption = new SignedAsymmetricEncryption(
+        $encryption = new SignedAsymmetricEncryption(
             $theirKeyPair->getSecretKey()->getRawKeyMaterial(),
             $ourKeyPair->getPublicKey()->getRawKeyMaterial()
         );
 
-        $actual = $signedAsymmetricEncryption->reverse($intermediate);
+        $actual = $encryption->reverse($intermediate);
 
         $this->assertSame($string, $actual);
     }

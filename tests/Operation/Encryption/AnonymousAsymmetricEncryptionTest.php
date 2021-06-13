@@ -28,12 +28,12 @@ class AnonymousAsymmetricEncryptionTest extends TestCase
 
         $string = 'My super secret message';
 
-        $anonymousAsymmetricEncryption = new AnonymousAsymmetricEncryption(
+        $encryption = new AnonymousAsymmetricEncryption(
             null,
             $receiverKeyPair->getPublicKey()->getRawKeyMaterial()
         );
 
-        $intermediate = $anonymousAsymmetricEncryption->execute($string);
+        $intermediate = $encryption->execute($string);
 
         $receiverReversible = new AnonymousAsymmetricEncryption(
             $receiverKeyPair->getSecretKey()->getRawKeyMaterial(),
@@ -52,11 +52,11 @@ class AnonymousAsymmetricEncryptionTest extends TestCase
      */
     public function testAnonymousAsymmetricEncryptionThrowsExceptionIsThePublicKeyForEncryptionIsMissing(): void
     {
-        $anonymousAsymmetricEncryption = new AnonymousAsymmetricEncryption();
+        $encryption = new AnonymousAsymmetricEncryption();
 
         $this->expectException(MissingPublicKeyException::class);
 
-        $anonymousAsymmetricEncryption->execute('foo');
+        $encryption->execute('foo');
     }
 
     /**
@@ -66,10 +66,10 @@ class AnonymousAsymmetricEncryptionTest extends TestCase
      */
     public function testAnonymousAsymmetricEncryptionThrowsExceptionIsThePrivateKeyForDecryptionIsMissing(): void
     {
-        $anonymousAsymmetricEncryption = new AnonymousAsymmetricEncryption();
+        $encryption = new AnonymousAsymmetricEncryption();
 
         $this->expectException(MissingPrivateKeyException::class);
 
-        $anonymousAsymmetricEncryption->reverse('foo');
+        $encryption->reverse('foo');
     }
 }
