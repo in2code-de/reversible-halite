@@ -1,0 +1,48 @@
+{
+    "source": {
+        "directories": [
+            "src"
+        ]
+    },
+    "timeout": 10,
+    "logs": {
+        "text": ".project\/artifacts\/infection\/infection.txt",
+        "summary": ".project\/artifacts\/infection\/summary.log"
+    },
+    "mutators": {
+        "@default": true,
+        "OneZeroInteger": {
+            "ignore": [
+                "CoStack\\Reversible\\Operation\\Security\\SignatureAssertion::getReversionClosure"
+            ]
+        },
+        "IncrementInteger": {
+            "ignore": [
+                "CoStack\\Reversible\\Operation\\Security\\SignatureAssertion::getReversionClosure",
+                "CoStack\\Reversible\\Operation\\Encryption\\HybridEncryption::__construct::36"
+            ]
+        },
+        "LogicalOr": {
+            "ignore": [
+                "CoStack\\Reversible\\Operation\\Encoding\\SerializationEncoding::getExecutionClosure",
+                "CoStack\\Reversible\\Operation\\Security\\SignatureAssertion::getReversionClosure"
+            ]
+        },
+        "Throw_": {
+            "ignore": [
+                "CoStack\\Reversible\\Operation\\Security\\SignatureAssertion::getReversionClosure",
+                "CoStack\\Reversible\\Operation\\Encryption\\HybridEncryption::getReversionClosure::61"
+            ]
+        },
+        "ArrayOneItem": {
+            "ignore": [
+                "CoStack\\Reversible\\Operation\\OpenSSL::collectOpenSslErrors::26"
+            ]
+        },
+        "DecrementInteger": {
+            "ignore": [
+                "CoStack\\Reversible\\Operation\\Encryption\\HybridEncryption::__construct::36"
+            ]
+        }
+    }
+}

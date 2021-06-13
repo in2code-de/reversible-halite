@@ -1,0 +1,95 @@
+stages:
+  - build
+  - test
+
+image: in2code/php:7.2-fpm
+
+build-composer:
+  stage: build
+  cache:
+    key: ${CI_COMMIT_REF_SLUG}
+    paths:
+      - /tmp/composer/
+  script: composer1 install
+  artifacts:
+    paths:
+      - vendor/
+
+build-phive:
+  stage: build
+  cache:
+    key: ${CI_COMMIT_REF_SLUG}
+    paths:
+      - /tmp/phive
+  script: phive install --force-accept-unsigned --trust-gpg-keys CF1A108D0E7AE720,31C7E470E2138192,4AA394086372C20A,12CE0F1D262429A5,C00543248C87FB13
+  artifacts:
+    paths:
+      - .project/phars/
+
+test-phpmd:
+  stage: test
+  script:
+    - .project/phars/phpmd src,tests ansi .phpmd.xml
+  only:
+    changes:
+      - src/**/*.php
+      - tests/**/*.php
+
+test-phpstan:
+  stage: test
+  script:
+    - .project/phars/phpstan analyse -c .phpstan.neon
+  only:
+    changes:
+      - src/**/*.php
+      - tests/**/*.php
+
+test-phpcs:
+  stage: test
+  script:
+    - .project/phars/phpcs
+  only:
+    changes:
+      - src/**/*.php
+      - tests/**/*.php
+
+test-phpcpd:
+  stage: test
+  script:
+    - .project/phars/phpcpd --fuzzy --progress --ansi src/
+  only:
+    changes:
+      - src/**/*.php
+      - tests/**/*.php
+
+test-psalm:
+  stage: test
+  script:
+    - .project/phars/psalm --config=.psalm.xml
+  only:
+    changes:
+      - src/**/*.php
+      - tests/**/*.php
+
+test-phpunit:
+  stage: test
+  image: in2code/php-dev:7.2-fpm
+  script:
+    - vendor/bin/phpunit --coverage-text
+  only:
+    changes:
+      - src/**/*.php
+      - tests/**/*.php
+  artifacts:
+    reports:
+      junit: .project/artifacts/phpunit/coverage/junit.xml
+
+test-infection:
+  stage: test
+  image: in2code/php-dev:7.2-fpm
+  script:
+    - vendor/bin/infection --configuration=.infection.json -j$(nproc) -s --min-covered-msi=100
+  only:
+    changes:
+      - src/**/*.php
+      - tests/**/*.php

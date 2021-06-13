@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<psalm
+    errorLevel="1"
+    resolveFromConfigFile="true"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns="https://getpsalm.org/schema/config"
+    xsi:schemaLocation="https://psalm.dev/schema/config"
+    allowStringToStandInForClass="true"
+>
+    <projectFiles>
+        <directory name="src" />
+        <ignoreFiles>
+            <directory name="vendor" />
+        </ignoreFiles>
+    </projectFiles>
+
+    <issueHandlers>
+        <UndefinedDocblockClass>
+            <errorLevel type="suppress">
+                <file name="src/Operation/Security/SignatureAssertion.php" />
+                <file name="src/Operation/Encryption/AsymmetricEncryption.php" />
+                <file name="src/Operation/AsymmetricKeys.php" />
+                <file name="src/Exception/InvalidPrivateKeyException.php" />
+                <file name="src/Exception/InvalidPublicKeyException.php" />
+            </errorLevel>
+        </UndefinedDocblockClass>
+    </issueHandlers>
+</psalm>

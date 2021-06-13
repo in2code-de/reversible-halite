@@ -1,0 +1,15 @@
+parameters:
+	level: 5
+	paths:
+		- src
+		- tests
+	ignoreErrors:
+		# These classes do not exist in PHP < 8.0
+		- /has invalid typehint type OpenSSLAsymmetricKey/
+		- /unknown class OpenSSLAsymmetricKey/
+		- /invalid type OpenSSLAsymmetricKey/
+		- /has invalid typehint type OpenSSLCertificate/
+		- /unknown class OpenSSLCertificate/
+		- /invalid type OpenSSLCertificate/
+	excludes_analyse:
+	treatPhpDocTypesAsCertain: false

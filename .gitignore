@@ -1,0 +1,7 @@
+/.idea
+/.project/cache/
+/.project/artifacts/
+/.project/phars/
+/vendor
+composer.lock
+.phpunit.result.cache

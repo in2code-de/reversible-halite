@@ -1,0 +1,49 @@
+{
+  "name": "co-stack/reversible-halite",
+  "type": "library",
+  "description": "Provides portable reversible encryption functions based on paragonie/halite, an advanced security library",
+  "keywords": [
+    "reversible",
+    "reversible queue",
+    "reversible functions",
+    "undo",
+    "security",
+    "encryption"
+  ],
+  "homepage": "https://co-stack.com/",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Oliver Eglseder",
+      "email": "oliver.eglseder@co-stack.com"
+    }
+  ],
+  "require": {
+    "php": "^7.2",
+    "ext-sodium": "*",
+    "co-stack/reversible": "^v1.4.0",
+    "paragonie/halite": "^v4.8.0"
+  },
+  "config": {
+    "sort-packages": true
+  },
+  "autoload": {
+    "psr-4": {
+      "CoStack\\ReversibleHalite\\": "src"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "CoStack\\ReversibleHaliteTests\\": "tests"
+    }
+  },
+  "support": {
+    "email": "support@co-stack.com",
+    "issues": "https://gitlab.com/co-stack.com/co-stack.com/php-packages/reversible_halite/-/issues",
+    "source": "https://gitlab.com/co-stack.com/co-stack.com/php-packages/reversible_halite"
+  },
+  "require-dev": {
+    "infection/infection": "^0.15.3",
+    "phpunit/phpunit": "^8.5"
+  }
+}
