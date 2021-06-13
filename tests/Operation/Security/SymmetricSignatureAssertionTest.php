@@ -165,6 +165,28 @@ class SymmetricSignatureAssertionTest extends TestCase
 
     /**
      * @covers ::__construct
+     * @covers ::reverse
+     * @covers ::getReversionClosure
+     */
+    public function testSymmetricSignatureAssertionTestDoesNotThrowErrorIfJsonArrayHasStringKeys(): void
+    {
+        $secret = KeyFactory::generateAuthenticationKey();
+
+        $assertion = new SymmetricSignatureAssertion($secret->getRawKeyMaterial());
+
+        $malformedInput = json_encode_strict(['foo' => 'bar', 'baz' => 'bend']);
+
+        try {
+            $assertion->reverse($malformedInput);
+        } catch (DecryptionFailedException $exception) {
+            // Ignore this expected exception
+        }
+
+        $this->assertTrue(true);
+    }
+
+    /**
+     * @covers ::__construct
      * @covers ::execute
      * @covers ::getExecutionClosure
      * @covers ::reverse
@@ -201,6 +223,27 @@ class SymmetricSignatureAssertionTest extends TestCase
 
         $this->expectException(DecryptionFailedException::class);
         $this->expectExceptionMessage('The message is invalid');
+
+        $assertion->reverse($malformedInput);
+    }
+
+    /**
+     * @covers ::__construct
+     * @covers ::execute
+     * @covers ::getExecutionClosure
+     * @covers ::reverse
+     * @covers ::getReversionClosure
+     */
+    public function testSymmetricSignatureAssertionThrowsExceptionIfTheMessageIsNotEncoded(): void
+    {
+        $secret = KeyFactory::generateAuthenticationKey();
+
+        $assertion = new SymmetricSignatureAssertion($secret->getRawKeyMaterial());
+
+        $malformedInput = json_encode_strict(['bar', 'foo']);
+
+        $this->expectException(DecryptionFailedException::class);
+        $this->expectExceptionMessage('The signature is malformed');
 
         $assertion->reverse($malformedInput);
     }
