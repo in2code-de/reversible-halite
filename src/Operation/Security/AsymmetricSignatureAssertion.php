@@ -15,6 +15,7 @@ use ParagonIE\Halite\Asymmetric\SignaturePublicKey;
 use ParagonIE\Halite\Asymmetric\SignatureSecretKey;
 use ParagonIE\HiddenString\HiddenString;
 use RangeException;
+
 use function CoStack\Reversible\json_decode_assoc;
 use function CoStack\Reversible\json_encode_strict;
 

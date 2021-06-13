@@ -11,6 +11,7 @@ use CoStack\ReversibleHalite\Operation\Security\AsymmetricSignatureAssertion;
 use ParagonIE\ConstantTime\Base64UrlSafe;
 use ParagonIE\Halite\KeyFactory;
 use PHPUnit\Framework\TestCase;
+
 use function CoStack\Reversible\json_decode_assoc;
 use function CoStack\Reversible\json_encode_strict;
 

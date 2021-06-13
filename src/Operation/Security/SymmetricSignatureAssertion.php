@@ -12,6 +12,7 @@ use ParagonIE\Halite\Symmetric\AuthenticationKey;
 use ParagonIE\Halite\Symmetric\Crypto;
 use ParagonIE\HiddenString\HiddenString;
 use RangeException;
+
 use function CoStack\Reversible\json_decode_assoc;
 use function CoStack\Reversible\json_encode_strict;
 
