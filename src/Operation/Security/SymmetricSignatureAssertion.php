@@ -8,6 +8,7 @@ use Closure;
 use CoStack\Reversible\AbstractReversible;
 use CoStack\Reversible\Exception\DecryptionFailedException;
 use CoStack\Reversible\Exception\JsonDecodeException;
+use ParagonIE\Halite\Alerts\InvalidSignature;
 use ParagonIE\Halite\Symmetric\AuthenticationKey;
 use ParagonIE\Halite\Symmetric\Crypto;
 use ParagonIE\HiddenString\HiddenString;
@@ -51,7 +52,7 @@ class SymmetricSignatureAssertion extends AbstractReversible
             }
             try {
                 $verify = Crypto::verify($message, $this->authenticationKey, $mac);
-            } catch (RangeException $exception) {
+            } catch (RangeException | InvalidSignature $exception) {
                 throw new DecryptionFailedException(['The signature is malformed'], $exception);
             }
             if (!$verify) {
