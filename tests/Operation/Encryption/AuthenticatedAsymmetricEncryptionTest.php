@@ -73,6 +73,7 @@ class AuthenticatedAsymmetricEncryptionTest extends TestCase
         );
 
         $this->expectException(DecryptionFailedException::class);
+        $this->expectExceptionMessage('Invalid message authentication code');
 
         $receiverReversible->reverse($intermediate);
     }
