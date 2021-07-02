@@ -21,13 +21,13 @@ class AnonymousAsymmetricEncryption extends AbstractReversible
     /** @var null|EncryptionPublicKey */
     private $theirPublicKey;
 
-    public function __construct(?string $ourPrivateKey = null, ?string $theirPublicKey = null)
+    public function __construct(EncryptionSecretKey $ourPrivateKey = null, EncryptionPublicKey $theirPublicKey = null)
     {
         if (null !== $ourPrivateKey) {
-            $this->ourPrivateKey = new EncryptionSecretKey(new HiddenString($ourPrivateKey));
+            $this->ourPrivateKey = $ourPrivateKey;
         }
         if (null !== $theirPublicKey) {
-            $this->theirPublicKey = new EncryptionPublicKey(new HiddenString($theirPublicKey));
+            $this->theirPublicKey = $theirPublicKey;
         }
     }
 

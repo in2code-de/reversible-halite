@@ -11,7 +11,6 @@ use CoStack\Reversible\Exception\JsonDecodeException;
 use ParagonIE\Halite\Alerts\InvalidSignature;
 use ParagonIE\Halite\Symmetric\AuthenticationKey;
 use ParagonIE\Halite\Symmetric\Crypto;
-use ParagonIE\HiddenString\HiddenString;
 use RangeException;
 
 use function CoStack\Reversible\json_decode_assoc;
@@ -22,9 +21,9 @@ class SymmetricSignatureAssertion extends AbstractReversible
     /** @var AuthenticationKey */
     private $authenticationKey;
 
-    public function __construct(string $secret)
+    public function __construct(AuthenticationKey $secret)
     {
-        $this->authenticationKey = new AuthenticationKey(new HiddenString($secret));
+        $this->authenticationKey = $secret;
     }
 
     public function getExecutionClosure(): Closure

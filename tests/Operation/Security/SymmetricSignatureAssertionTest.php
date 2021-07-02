@@ -29,7 +29,7 @@ class SymmetricSignatureAssertionTest extends TestCase
     {
         $secret = KeyFactory::generateAuthenticationKey();
 
-        $assertion = new SymmetricSignatureAssertion($secret->getRawKeyMaterial());
+        $assertion = new SymmetricSignatureAssertion($secret);
 
         $message = 'This message must not be altered';
 
@@ -51,7 +51,7 @@ class SymmetricSignatureAssertionTest extends TestCase
     {
         $secret = KeyFactory::generateAuthenticationKey();
 
-        $assertion = new SymmetricSignatureAssertion($secret->getRawKeyMaterial());
+        $assertion = new SymmetricSignatureAssertion($secret);
 
         $message = 'This message must not be altered';
 
@@ -78,7 +78,7 @@ class SymmetricSignatureAssertionTest extends TestCase
     {
         $secret = KeyFactory::generateAuthenticationKey();
 
-        $assertion = new SymmetricSignatureAssertion($secret->getRawKeyMaterial());
+        $assertion = new SymmetricSignatureAssertion($secret);
 
         $message = 'This message must not be altered';
 
@@ -105,7 +105,7 @@ class SymmetricSignatureAssertionTest extends TestCase
     {
         $secret = KeyFactory::generateAuthenticationKey();
 
-        $assertion = new SymmetricSignatureAssertion($secret->getRawKeyMaterial());
+        $assertion = new SymmetricSignatureAssertion($secret);
 
         $message = 'This message must not be altered';
 
@@ -132,7 +132,7 @@ class SymmetricSignatureAssertionTest extends TestCase
     {
         $secret = KeyFactory::generateAuthenticationKey();
 
-        $assertion = new SymmetricSignatureAssertion($secret->getRawKeyMaterial());
+        $assertion = new SymmetricSignatureAssertion($secret);
 
         $malformedInput = 'foo';
 
@@ -153,7 +153,7 @@ class SymmetricSignatureAssertionTest extends TestCase
     {
         $secret = KeyFactory::generateAuthenticationKey();
 
-        $assertion = new SymmetricSignatureAssertion($secret->getRawKeyMaterial());
+        $assertion = new SymmetricSignatureAssertion($secret);
 
         $malformedInput = json_encode_strict('foo');
 
@@ -172,7 +172,7 @@ class SymmetricSignatureAssertionTest extends TestCase
     {
         $secret = KeyFactory::generateAuthenticationKey();
 
-        $assertion = new SymmetricSignatureAssertion($secret->getRawKeyMaterial());
+        $assertion = new SymmetricSignatureAssertion($secret);
 
         $malformedInput = json_encode_strict(['foo' => 'bar', 'baz' => 'bend']);
 
@@ -196,7 +196,7 @@ class SymmetricSignatureAssertionTest extends TestCase
     {
         $secret = KeyFactory::generateAuthenticationKey();
 
-        $assertion = new SymmetricSignatureAssertion($secret->getRawKeyMaterial());
+        $assertion = new SymmetricSignatureAssertion($secret);
 
         $malformedInput = json_encode_strict(['foo', 'bar', 'baz']);
 
@@ -217,7 +217,7 @@ class SymmetricSignatureAssertionTest extends TestCase
     {
         $secret = KeyFactory::generateAuthenticationKey();
 
-        $assertion = new SymmetricSignatureAssertion($secret->getRawKeyMaterial());
+        $assertion = new SymmetricSignatureAssertion($secret);
 
         $malformedInput = json_encode_strict([123, 'foo']);
 
@@ -238,7 +238,7 @@ class SymmetricSignatureAssertionTest extends TestCase
     {
         $secret = KeyFactory::generateAuthenticationKey();
 
-        $assertion = new SymmetricSignatureAssertion($secret->getRawKeyMaterial());
+        $assertion = new SymmetricSignatureAssertion($secret);
 
         $malformedInput = json_encode_strict(['bar', 'foo']);
 

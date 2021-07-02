@@ -19,8 +19,8 @@ class SignedAsymmetricEncryptionTest extends TestCase
         $theirKeyPair = KeyFactory::generateSignatureKeyPair();
 
         $encryption = new SignedAsymmetricEncryption(
-            $ourKeyPair->getSecretKey()->getRawKeyMaterial(),
-            $theirKeyPair->getPublicKey()->getRawKeyMaterial()
+            $ourKeyPair->getSecretKey(),
+            $theirKeyPair->getPublicKey()
         );
 
         $string = 'My super secret string';
@@ -28,8 +28,8 @@ class SignedAsymmetricEncryptionTest extends TestCase
         $intermediate = $encryption->execute($string);
 
         $encryption = new SignedAsymmetricEncryption(
-            $theirKeyPair->getSecretKey()->getRawKeyMaterial(),
-            $ourKeyPair->getPublicKey()->getRawKeyMaterial()
+            $theirKeyPair->getSecretKey(),
+            $ourKeyPair->getPublicKey()
         );
 
         $actual = $encryption->reverse($intermediate);

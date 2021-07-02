@@ -30,13 +30,13 @@ class AnonymousAsymmetricEncryptionTest extends TestCase
 
         $encryption = new AnonymousAsymmetricEncryption(
             null,
-            $receiverKeyPair->getPublicKey()->getRawKeyMaterial()
+            $receiverKeyPair->getPublicKey()
         );
 
         $intermediate = $encryption->execute($string);
 
         $receiverReversible = new AnonymousAsymmetricEncryption(
-            $receiverKeyPair->getSecretKey()->getRawKeyMaterial(),
+            $receiverKeyPair->getSecretKey(),
             null
         );
 

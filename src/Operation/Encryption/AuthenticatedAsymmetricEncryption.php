@@ -21,10 +21,10 @@ class AuthenticatedAsymmetricEncryption extends AbstractReversible
     /** @var EncryptionPublicKey */
     private $theirPublicKey;
 
-    public function __construct(string $ourPrivateKey, string $theirPublicKey)
+    public function __construct(EncryptionSecretKey $ourPrivateKey, EncryptionPublicKey $theirPublicKey)
     {
-        $this->ourPrivateKey = new EncryptionSecretKey(new HiddenString($ourPrivateKey));
-        $this->theirPublicKey = new EncryptionPublicKey(new HiddenString($theirPublicKey));
+        $this->ourPrivateKey = $ourPrivateKey;
+        $this->theirPublicKey = $theirPublicKey;
     }
 
     public function getExecutionClosure(): Closure

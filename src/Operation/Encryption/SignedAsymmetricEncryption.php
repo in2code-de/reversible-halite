@@ -19,10 +19,10 @@ class SignedAsymmetricEncryption extends AbstractReversible
     /** @var SignaturePublicKey */
     private $theirPublicKey;
 
-    public function __construct(string $ourPrivateKey, string $theirPublicKey)
+    public function __construct(SignatureSecretKey $ourPrivateKey, SignaturePublicKey $theirPublicKey)
     {
-        $this->ourPrivateKey = new SignatureSecretKey(new HiddenString($ourPrivateKey));
-        $this->theirPublicKey = new SignaturePublicKey(new HiddenString($theirPublicKey));
+        $this->ourPrivateKey = $ourPrivateKey;
+        $this->theirPublicKey = $theirPublicKey;
     }
 
     public function getExecutionClosure(): Closure

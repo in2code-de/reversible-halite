@@ -13,7 +13,6 @@ use CoStack\Reversible\Exception\MissingPublicKeyException;
 use ParagonIE\Halite\Asymmetric\Crypto;
 use ParagonIE\Halite\Asymmetric\SignaturePublicKey;
 use ParagonIE\Halite\Asymmetric\SignatureSecretKey;
-use ParagonIE\HiddenString\HiddenString;
 use RangeException;
 
 use function CoStack\Reversible\json_decode_assoc;
@@ -27,13 +26,13 @@ class AsymmetricSignatureAssertion extends AbstractReversible
     /** @var null|SignatureSecretKey */
     private $privateKey;
 
-    public function __construct(?string $publicKey = null, ?string $privateKey = null)
+    public function __construct(SignaturePublicKey $publicKey = null, SignatureSecretKey $privateKey = null)
     {
         if (null !== $publicKey) {
-            $this->publicKey = new SignaturePublicKey(new HiddenString($publicKey));
+            $this->publicKey = $publicKey;
         }
         if (null !== $privateKey) {
-            $this->privateKey = new SignatureSecretKey(new HiddenString($privateKey));
+            $this->privateKey = $privateKey;
         }
     }
 

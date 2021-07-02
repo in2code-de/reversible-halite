@@ -32,8 +32,8 @@ class AsymmetricSignatureAssertionTest extends TestCase
         $signatureKeyPair = KeyFactory::generateSignatureKeyPair();
 
         $assertion = new AsymmetricSignatureAssertion(
-            $signatureKeyPair->getPublicKey()->getRawKeyMaterial(),
-            $signatureKeyPair->getSecretKey()->getRawKeyMaterial()
+            $signatureKeyPair->getPublicKey(),
+            $signatureKeyPair->getSecretKey()
         );
 
         $string = 'My super secret string';
@@ -57,8 +57,8 @@ class AsymmetricSignatureAssertionTest extends TestCase
         $signatureKeyPair = KeyFactory::generateSignatureKeyPair();
 
         $assertion = new AsymmetricSignatureAssertion(
-            $signatureKeyPair->getPublicKey()->getRawKeyMaterial(),
-            $signatureKeyPair->getSecretKey()->getRawKeyMaterial()
+            $signatureKeyPair->getPublicKey(),
+            $signatureKeyPair->getSecretKey()
         );
 
         $message = 'This message must not be altered';
@@ -87,8 +87,8 @@ class AsymmetricSignatureAssertionTest extends TestCase
         $signatureKeyPair = KeyFactory::generateSignatureKeyPair();
 
         $assertion = new AsymmetricSignatureAssertion(
-            $signatureKeyPair->getPublicKey()->getRawKeyMaterial(),
-            $signatureKeyPair->getSecretKey()->getRawKeyMaterial()
+            $signatureKeyPair->getPublicKey(),
+            $signatureKeyPair->getSecretKey()
         );
 
         $message = 'This message must not be altered';
@@ -117,8 +117,8 @@ class AsymmetricSignatureAssertionTest extends TestCase
         $signatureKeyPair = KeyFactory::generateSignatureKeyPair();
 
         $assertion = new AsymmetricSignatureAssertion(
-            $signatureKeyPair->getPublicKey()->getRawKeyMaterial(),
-            $signatureKeyPair->getSecretKey()->getRawKeyMaterial()
+            $signatureKeyPair->getPublicKey(),
+            $signatureKeyPair->getSecretKey()
         );
 
         $message = 'This message must not be altered';
@@ -147,8 +147,8 @@ class AsymmetricSignatureAssertionTest extends TestCase
         $signatureKeyPair = KeyFactory::generateSignatureKeyPair();
 
         $assertion = new AsymmetricSignatureAssertion(
-            $signatureKeyPair->getPublicKey()->getRawKeyMaterial(),
-            $signatureKeyPair->getSecretKey()->getRawKeyMaterial()
+            $signatureKeyPair->getPublicKey(),
+            $signatureKeyPair->getSecretKey()
         );
 
         $malformedInput = 'foo';
@@ -171,8 +171,8 @@ class AsymmetricSignatureAssertionTest extends TestCase
         $signatureKeyPair = KeyFactory::generateSignatureKeyPair();
 
         $assertion = new AsymmetricSignatureAssertion(
-            $signatureKeyPair->getPublicKey()->getRawKeyMaterial(),
-            $signatureKeyPair->getSecretKey()->getRawKeyMaterial()
+            $signatureKeyPair->getPublicKey(),
+            $signatureKeyPair->getSecretKey()
         );
 
         $malformedInput = json_encode_strict('foo');
@@ -195,8 +195,8 @@ class AsymmetricSignatureAssertionTest extends TestCase
         $signatureKeyPair = KeyFactory::generateSignatureKeyPair();
 
         $assertion = new AsymmetricSignatureAssertion(
-            $signatureKeyPair->getPublicKey()->getRawKeyMaterial(),
-            $signatureKeyPair->getSecretKey()->getRawKeyMaterial()
+            $signatureKeyPair->getPublicKey(),
+            $signatureKeyPair->getSecretKey()
         );
 
         $malformedInput = json_encode_strict(['foo', 'bar', 'baz']);
@@ -219,8 +219,8 @@ class AsymmetricSignatureAssertionTest extends TestCase
         $signatureKeyPair = KeyFactory::generateSignatureKeyPair();
 
         $assertion = new AsymmetricSignatureAssertion(
-            $signatureKeyPair->getPublicKey()->getRawKeyMaterial(),
-            $signatureKeyPair->getSecretKey()->getRawKeyMaterial()
+            $signatureKeyPair->getPublicKey(),
+            $signatureKeyPair->getSecretKey()
         );
 
         $malformedInput = json_encode_strict([123, 'foo']);

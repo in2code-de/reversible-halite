@@ -22,7 +22,7 @@ class SymmetricEncryptionTest extends TestCase
      */
     public function testSymmetricEncryptionCanBeReversed(): void
     {
-        $secret = KeyFactory::generateEncryptionKey()->getRawKeyMaterial();
+        $secret = KeyFactory::generateEncryptionKey();
 
         $symmetricEncryption = new SymmetricEncryption($secret);
 
@@ -31,7 +31,7 @@ class SymmetricEncryptionTest extends TestCase
         $intermediate = $symmetricEncryption->execute($string);
 
         $this->assertStringNotContainsStringIgnoringCase($string, $intermediate);
-        $this->assertStringNotContainsStringIgnoringCase($secret, $intermediate);
+        $this->assertStringNotContainsStringIgnoringCase($secret->getRawKeyMaterial(), $intermediate);
 
         $symmetricEncryption = new SymmetricEncryption($secret);
 

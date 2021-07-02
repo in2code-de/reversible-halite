@@ -29,15 +29,15 @@ class AuthenticatedAsymmetricEncryptionTest extends TestCase
         $string = 'My super secret message';
 
         $senderReversible = new AuthenticatedAsymmetricEncryption(
-            $senderKeyPair->getSecretKey()->getRawKeyMaterial(),
-            $receiverKeyPair->getPublicKey()->getRawKeyMaterial()
+            $senderKeyPair->getSecretKey(),
+            $receiverKeyPair->getPublicKey()
         );
 
         $intermediate = $senderReversible->execute($string);
 
         $receiverReversible = new AuthenticatedAsymmetricEncryption(
-            $senderKeyPair->getSecretKey()->getRawKeyMaterial(),
-            $receiverKeyPair->getPublicKey()->getRawKeyMaterial()
+            $senderKeyPair->getSecretKey(),
+            $receiverKeyPair->getPublicKey()
         );
 
         $actual = $receiverReversible->reverse($intermediate);
@@ -60,16 +60,16 @@ class AuthenticatedAsymmetricEncryptionTest extends TestCase
         $string = 'My super secret message';
 
         $senderReversible = new AuthenticatedAsymmetricEncryption(
-            $senderKeyPair->getSecretKey()->getRawKeyMaterial(),
+            $senderKeyPair->getSecretKey(),
             // Use a different key to sign than to validate the signature
-            $senderKeyPair->getPublicKey()->getRawKeyMaterial()
+            $senderKeyPair->getPublicKey()
         );
 
         $intermediate = $senderReversible->execute($string);
 
         $receiverReversible = new AuthenticatedAsymmetricEncryption(
-            $senderKeyPair->getSecretKey()->getRawKeyMaterial(),
-            $receiverKeyPair->getPublicKey()->getRawKeyMaterial()
+            $senderKeyPair->getSecretKey(),
+            $receiverKeyPair->getPublicKey()
         );
 
         $this->expectException(DecryptionFailedException::class);

@@ -15,9 +15,9 @@ class SymmetricEncryption extends AbstractReversible
     /** @var EncryptionKey */
     private $encryptionKey;
 
-    public function __construct(string $secret)
+    public function __construct(EncryptionKey $encryptionKey)
     {
-        $this->encryptionKey = new EncryptionKey(new HiddenString($secret));
+        $this->encryptionKey = $encryptionKey;
     }
 
     public function getExecutionClosure(): Closure

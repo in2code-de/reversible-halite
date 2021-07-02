@@ -19,7 +19,7 @@
         },
         "UnwrapArrayValues": {
             "ignore": [
-                "CoStack\\ReversibleHalite\\Operation\\Security\\SymmetricSignatureAssertion::getReversionClosure::49"
+                "CoStack\\ReversibleHalite\\Operation\\Security\\SymmetricSignatureAssertion::getReversionClosure::48"
             ]
         }
     }
