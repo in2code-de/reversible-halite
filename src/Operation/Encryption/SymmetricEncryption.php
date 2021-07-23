@@ -6,6 +6,8 @@ namespace CoStack\ReversibleHalite\Operation\Encryption;
 
 use Closure;
 use CoStack\Reversible\AbstractReversible;
+use CoStack\Reversible\Exception\DecryptionFailedException;
+use ParagonIE\Halite\Alerts\InvalidMessage;
 use ParagonIE\Halite\Symmetric\Crypto;
 use ParagonIE\Halite\Symmetric\EncryptionKey;
 use ParagonIE\HiddenString\HiddenString;
@@ -30,7 +32,11 @@ class SymmetricEncryption extends AbstractReversible
     public function getReversionClosure(): Closure
     {
         return function (string $input): string {
-            return Crypto::decrypt($input, $this->encryptionKey)->getString();
+            try {
+                return Crypto::decrypt($input, $this->encryptionKey)->getString();
+            } catch (InvalidMessage $exception) {
+                throw new DecryptionFailedException([$exception->getMessage()], $exception);
+            }
         };
     }
 }

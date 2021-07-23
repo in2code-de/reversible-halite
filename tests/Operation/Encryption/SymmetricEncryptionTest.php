@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace CoStack\ReversibleHaliteTests\Operation\Encryption;
 
+use CoStack\Reversible\Exception\DecryptionFailedException;
 use CoStack\ReversibleHalite\Operation\Encryption\SymmetricEncryption;
 use ParagonIE\Halite\KeyFactory;
 use PHPUnit\Framework\TestCase;
@@ -38,5 +39,22 @@ class SymmetricEncryptionTest extends TestCase
         $actual = $symmetricEncryption->reverse($intermediate);
 
         $this->assertSame($string, $actual);
+    }
+
+    /**
+     * @covers ::__construct
+     * @covers ::reverse
+     * @covers ::getReversionClosure
+     * @uses \CoStack\Reversible\Exception\DecryptionFailedException
+     */
+    public function testSymmetricEncryptionThrowsExceptionIfMessageIsMalformed(): void
+    {
+        $secret = KeyFactory::generateEncryptionKey();
+
+        $symmetricEncryption = new SymmetricEncryption($secret);
+
+        $this->expectException(DecryptionFailedException::class);
+
+        $symmetricEncryption->reverse('invalid encrypted string');
     }
 }
