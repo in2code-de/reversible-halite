@@ -21,7 +21,7 @@
   "require": {
     "php": "^7.2",
     "ext-sodium": "*",
-    "co-stack/reversible": "^v1.4.0",
+    "co-stack/reversible": "^v1.5.0",
     "paragonie/halite": "^v4.8.0"
   },
   "config": {
