@@ -21,6 +21,22 @@
             "ignore": [
                 "CoStack\\ReversibleHalite\\Operation\\Security\\SymmetricSignatureAssertion::getReversionClosure::48"
             ]
+        },
+        "ArrayItemRemoval": {
+            "ignore": [
+                "CoStack\\ReversibleHalite\\Operation\\Encryption\\AnonymousAsymmetricEncryption::getReversionClosure::55",
+                "CoStack\\ReversibleHalite\\Operation\\Encryption\\AuthenticatedAsymmetricEncryption::getReversionClosure::43",
+                "CoStack\\ReversibleHalite\\Operation\\Encryption\\SymmetricEncryption::getReversionClosure::38",
+                "CoStack\\ReversibleHalite\\Operation\\Security\\AsymmetricSignatureAssertion::getReversionClosure::60",
+                "CoStack\\ReversibleHalite\\Operation\\Security\\AsymmetricSignatureAssertion::getReversionClosure::63",
+                "CoStack\\ReversibleHalite\\Operation\\Security\\AsymmetricSignatureAssertion::getReversionClosure::67",
+                "CoStack\\ReversibleHalite\\Operation\\Security\\AsymmetricSignatureAssertion::getReversionClosure::72",
+                "CoStack\\ReversibleHalite\\Operation\\Security\\SymmetricSignatureAssertion::getReversionClosure::44",
+                "CoStack\\ReversibleHalite\\Operation\\Security\\SymmetricSignatureAssertion::getReversionClosure::47",
+                "CoStack\\ReversibleHalite\\Operation\\Security\\SymmetricSignatureAssertion::getReversionClosure::49",
+                "CoStack\\ReversibleHalite\\Operation\\Security\\SymmetricSignatureAssertion::getReversionClosure::51",
+                "CoStack\\ReversibleHalite\\Operation\\Security\\SymmetricSignatureAssertion::getReversionClosure::56"
+            ]
         }
     }
 }
