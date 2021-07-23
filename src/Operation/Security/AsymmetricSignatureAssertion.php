@@ -6,10 +6,11 @@ namespace CoStack\ReversibleHalite\Operation\Security;
 
 use Closure;
 use CoStack\Reversible\AbstractReversible;
-use CoStack\Reversible\Exception\DecryptionFailedException;
 use CoStack\Reversible\Exception\JsonDecodeException;
 use CoStack\Reversible\Exception\MissingPrivateKeyException;
 use CoStack\Reversible\Exception\MissingPublicKeyException;
+use CoStack\Reversible\Exception\SignatureAssertionErrorException;
+use CoStack\Reversible\Exception\SignatureAssertionFailedException;
 use ParagonIE\Halite\Asymmetric\Crypto;
 use ParagonIE\Halite\Asymmetric\SignaturePublicKey;
 use ParagonIE\Halite\Asymmetric\SignatureSecretKey;
@@ -56,22 +57,22 @@ class AsymmetricSignatureAssertion extends AbstractReversible
             try {
                 $decoded = json_decode_assoc($input);
             } catch (JsonDecodeException $exception) {
-                throw new DecryptionFailedException(['The message is invalid'], $exception);
+                throw new SignatureAssertionErrorException(['The message is invalid'], $exception);
             }
             if (!is_array($decoded) || 2 !== count($decoded)) {
-                throw new DecryptionFailedException(['The message is invalid']);
+                throw new SignatureAssertionErrorException(['The message is invalid']);
             }
             [$signature, $message] = $decoded;
             if (!is_string($signature) || !is_string($message)) {
-                throw new DecryptionFailedException(['The message is invalid']);
+                throw new SignatureAssertionErrorException(['The message is invalid']);
             }
             try {
                 $verify = Crypto::verify($message, $this->publicKey, $signature);
             } catch (RangeException $exception) {
-                throw new DecryptionFailedException(['The signature is malformed'], $exception);
+                throw new SignatureAssertionErrorException(['The signature is malformed'], $exception);
             }
             if (!$verify) {
-                throw new DecryptionFailedException(['The signature is invalid']);
+                throw new SignatureAssertionFailedException();
             }
             return $message;
         };

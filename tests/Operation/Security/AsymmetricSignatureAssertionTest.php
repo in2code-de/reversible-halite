@@ -4,9 +4,10 @@ declare(strict_types=1);
 
 namespace CoStack\ReversibleHaliteTests\Operation\Security;
 
-use CoStack\Reversible\Exception\DecryptionFailedException;
 use CoStack\Reversible\Exception\MissingPrivateKeyException;
 use CoStack\Reversible\Exception\MissingPublicKeyException;
+use CoStack\Reversible\Exception\SignatureAssertionErrorException;
+use CoStack\Reversible\Exception\SignatureAssertionFailedException;
 use CoStack\ReversibleHalite\Operation\Security\AsymmetricSignatureAssertion;
 use ParagonIE\ConstantTime\Base64UrlSafe;
 use ParagonIE\Halite\KeyFactory;
@@ -69,7 +70,7 @@ class AsymmetricSignatureAssertionTest extends TestCase
         $message .= ', not!';
         $intermediate = json_encode_strict([$mac, $message]);
 
-        $this->expectException(DecryptionFailedException::class);
+        $this->expectException(SignatureAssertionFailedException::class);
         $this->expectExceptionMessage('The signature is invalid');
 
         $assertion->reverse($intermediate);
@@ -99,7 +100,7 @@ class AsymmetricSignatureAssertionTest extends TestCase
         $mac .= ', not!';
         $intermediate = json_encode_strict([$mac, $message]);
 
-        $this->expectException(DecryptionFailedException::class);
+        $this->expectException(SignatureAssertionErrorException::class);
         $this->expectExceptionMessage('The signature is malformed');
 
         $assertion->reverse($intermediate);
@@ -129,7 +130,7 @@ class AsymmetricSignatureAssertionTest extends TestCase
         $mac = Base64UrlSafe::encode(random_bytes(SODIUM_CRYPTO_GENERICHASH_BYTES_MAX));
         $intermediate = json_encode_strict([$mac, $message]);
 
-        $this->expectException(DecryptionFailedException::class);
+        $this->expectException(SignatureAssertionFailedException::class);
         $this->expectExceptionMessage('The signature is invalid');
 
         $assertion->reverse($intermediate);
@@ -153,7 +154,7 @@ class AsymmetricSignatureAssertionTest extends TestCase
 
         $malformedInput = 'foo';
 
-        $this->expectException(DecryptionFailedException::class);
+        $this->expectException(SignatureAssertionErrorException::class);
         $this->expectExceptionMessage('The message is invalid');
 
         $assertion->reverse($malformedInput);
@@ -177,7 +178,7 @@ class AsymmetricSignatureAssertionTest extends TestCase
 
         $malformedInput = json_encode_strict('foo');
 
-        $this->expectException(DecryptionFailedException::class);
+        $this->expectException(SignatureAssertionErrorException::class);
         $this->expectExceptionMessage('The message is invalid');
 
         $assertion->reverse($malformedInput);
@@ -201,7 +202,7 @@ class AsymmetricSignatureAssertionTest extends TestCase
 
         $malformedInput = json_encode_strict(['foo', 'bar', 'baz']);
 
-        $this->expectException(DecryptionFailedException::class);
+        $this->expectException(SignatureAssertionErrorException::class);
         $this->expectExceptionMessage('The message is invalid');
 
         $assertion->reverse($malformedInput);
@@ -225,7 +226,7 @@ class AsymmetricSignatureAssertionTest extends TestCase
 
         $malformedInput = json_encode_strict([123, 'foo']);
 
-        $this->expectException(DecryptionFailedException::class);
+        $this->expectException(SignatureAssertionErrorException::class);
         $this->expectExceptionMessage('The message is invalid');
 
         $assertion->reverse($malformedInput);

@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 namespace CoStack\ReversibleHaliteTests\Operation\Security;
 
-use CoStack\Reversible\Exception\DecryptionFailedException;
+use CoStack\Reversible\Exception\SignatureAssertionErrorException;
+use CoStack\Reversible\Exception\SignatureAssertionFailedException;
 use CoStack\ReversibleHalite\Operation\Security\SymmetricSignatureAssertion;
 use ParagonIE\ConstantTime\Base64UrlSafe;
 use ParagonIE\Halite\KeyFactory;
@@ -61,7 +62,7 @@ class SymmetricSignatureAssertionTest extends TestCase
         $message .= ', not!';
         $intermediate = json_encode_strict([$mac, $message]);
 
-        $this->expectException(DecryptionFailedException::class);
+        $this->expectException(SignatureAssertionFailedException::class);
         $this->expectExceptionMessage('The signature is invalid');
 
         $assertion->reverse($intermediate);
@@ -88,7 +89,7 @@ class SymmetricSignatureAssertionTest extends TestCase
         $mac .= ', not!';
         $intermediate = json_encode_strict([$mac, $message]);
 
-        $this->expectException(DecryptionFailedException::class);
+        $this->expectException(SignatureAssertionErrorException::class);
         $this->expectExceptionMessage('The signature is malformed');
 
         $assertion->reverse($intermediate);
@@ -115,7 +116,7 @@ class SymmetricSignatureAssertionTest extends TestCase
         $mac = Base64UrlSafe::encode(random_bytes(SODIUM_CRYPTO_GENERICHASH_BYTES_MAX));
         $intermediate = json_encode_strict([$mac, $message]);
 
-        $this->expectException(DecryptionFailedException::class);
+        $this->expectException(SignatureAssertionFailedException::class);
         $this->expectExceptionMessage('The signature is invalid');
 
         $assertion->reverse($intermediate);
@@ -136,7 +137,7 @@ class SymmetricSignatureAssertionTest extends TestCase
 
         $malformedInput = 'foo';
 
-        $this->expectException(DecryptionFailedException::class);
+        $this->expectException(SignatureAssertionErrorException::class);
         $this->expectExceptionMessage('The message is invalid');
 
         $assertion->reverse($malformedInput);
@@ -157,7 +158,7 @@ class SymmetricSignatureAssertionTest extends TestCase
 
         $malformedInput = json_encode_strict('foo');
 
-        $this->expectException(DecryptionFailedException::class);
+        $this->expectException(SignatureAssertionErrorException::class);
         $this->expectExceptionMessage('The message is invalid');
 
         $assertion->reverse($malformedInput);
@@ -168,7 +169,7 @@ class SymmetricSignatureAssertionTest extends TestCase
      * @covers ::reverse
      * @covers ::getReversionClosure
      */
-    public function testSymmetricSignatureAssertionTestDoesNotThrowErrorIfJsonArrayHasStringKeys(): void
+    public function testSymmetricSignatureAssertionTestDoesThrowsErrorIfJsonArrayHasStringKeys(): void
     {
         $secret = KeyFactory::generateAuthenticationKey();
 
@@ -176,13 +177,9 @@ class SymmetricSignatureAssertionTest extends TestCase
 
         $malformedInput = json_encode_strict(['foo' => 'bar', 'baz' => 'bend']);
 
-        try {
-            $assertion->reverse($malformedInput);
-        } catch (DecryptionFailedException $exception) {
-            // Ignore this expected exception
-        }
+        $this->expectException(SignatureAssertionErrorException::class);
 
-        $this->assertTrue(true);
+        $assertion->reverse($malformedInput);
     }
 
     /**
@@ -200,7 +197,7 @@ class SymmetricSignatureAssertionTest extends TestCase
 
         $malformedInput = json_encode_strict(['foo', 'bar', 'baz']);
 
-        $this->expectException(DecryptionFailedException::class);
+        $this->expectException(SignatureAssertionErrorException::class);
         $this->expectExceptionMessage('The message is invalid');
 
         $assertion->reverse($malformedInput);
@@ -221,7 +218,7 @@ class SymmetricSignatureAssertionTest extends TestCase
 
         $malformedInput = json_encode_strict([123, 'foo']);
 
-        $this->expectException(DecryptionFailedException::class);
+        $this->expectException(SignatureAssertionErrorException::class);
         $this->expectExceptionMessage('The message is invalid');
 
         $assertion->reverse($malformedInput);
@@ -242,7 +239,7 @@ class SymmetricSignatureAssertionTest extends TestCase
 
         $malformedInput = json_encode_strict(['bar', 'foo']);
 
-        $this->expectException(DecryptionFailedException::class);
+        $this->expectException(SignatureAssertionErrorException::class);
         $this->expectExceptionMessage('The signature is malformed');
 
         $assertion->reverse($malformedInput);
