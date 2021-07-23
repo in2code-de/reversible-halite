@@ -6,8 +6,10 @@ namespace CoStack\ReversibleHalite\Operation\Encryption;
 
 use Closure;
 use CoStack\Reversible\AbstractReversible;
+use CoStack\Reversible\Exception\DecryptionFailedException;
 use CoStack\Reversible\Exception\MissingPrivateKeyException;
 use CoStack\Reversible\Exception\MissingPublicKeyException;
+use ParagonIE\Halite\Alerts\InvalidKey;
 use ParagonIE\Halite\Asymmetric\Crypto;
 use ParagonIE\Halite\Asymmetric\EncryptionPublicKey;
 use ParagonIE\Halite\Asymmetric\EncryptionSecretKey;
@@ -47,7 +49,11 @@ class AnonymousAsymmetricEncryption extends AbstractReversible
             if (null === $this->ourPrivateKey) {
                 throw new MissingPrivateKeyException();
             }
-            return Crypto::unseal($input, $this->ourPrivateKey)->getString();
+            try {
+                return Crypto::unseal($input, $this->ourPrivateKey)->getString();
+            } catch (InvalidKey $exception) {
+                throw new DecryptionFailedException([$exception->getMessage()]);
+            }
         };
     }
 }

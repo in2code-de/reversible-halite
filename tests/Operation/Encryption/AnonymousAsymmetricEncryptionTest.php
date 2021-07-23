@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace CoStack\ReversibleHaliteTests\Operation\Encryption;
 
+use CoStack\Reversible\Exception\DecryptionFailedException;
 use CoStack\Reversible\Exception\MissingPrivateKeyException;
 use CoStack\Reversible\Exception\MissingPublicKeyException;
 use CoStack\ReversibleHalite\Operation\Encryption\AnonymousAsymmetricEncryption;
@@ -50,7 +51,7 @@ class AnonymousAsymmetricEncryptionTest extends TestCase
      * @covers ::execute
      * @covers ::getExecutionClosure
      */
-    public function testAnonymousAsymmetricEncryptionThrowsExceptionIsThePublicKeyForEncryptionIsMissing(): void
+    public function testAnonymousAsymmetricEncryptionThrowsExceptionIfThePublicKeyForEncryptionIsMissing(): void
     {
         $encryption = new AnonymousAsymmetricEncryption();
 
@@ -64,12 +65,35 @@ class AnonymousAsymmetricEncryptionTest extends TestCase
      * @covers ::reverse
      * @covers ::getReversionClosure
      */
-    public function testAnonymousAsymmetricEncryptionThrowsExceptionIsThePrivateKeyForDecryptionIsMissing(): void
+    public function testAnonymousAsymmetricEncryptionThrowsExceptionIfThePrivateKeyForDecryptionIsMissing(): void
     {
         $encryption = new AnonymousAsymmetricEncryption();
 
         $this->expectException(MissingPrivateKeyException::class);
 
         $encryption->reverse('foo');
+    }
+
+    /**
+     * @covers ::__construct
+     * @covers ::execute
+     * @covers ::getExecutionClosure
+     * @covers ::reverse
+     * @covers ::getReversionClosure
+     * @uses \CoStack\Reversible\Exception\DecryptionFailedException
+     */
+    public function testAnonymousAsymmetricEncryptionThrowsExceptionIfTheEncryptionKeyDoesNotMatchTheDecryptionKey(): void
+    {
+        $encryptionKeyPair = KeyFactory::generateEncryptionKeyPair();
+        $decryptionKeyPair = KeyFactory::generateEncryptionKeyPair();
+
+        $encryption = new AnonymousAsymmetricEncryption(null, $encryptionKeyPair->getPublicKey());
+        $decryption = new AnonymousAsymmetricEncryption($decryptionKeyPair->getSecretKey());
+
+        $intermediate = $encryption->execute('foo');
+
+        $this->expectException(DecryptionFailedException::class);
+
+        $decryption->reverse($intermediate);
     }
 }
