@@ -74,6 +74,8 @@ test-psalm:
 test-phpunit:
   stage: test
   image: in2code/php-dev:7.2-fpm
+  variables:
+    XDEBUG_MODE: coverage
   script:
     - vendor/bin/phpunit --coverage-text
   only:
@@ -87,6 +89,8 @@ test-phpunit:
 test-infection:
   stage: test
   image: in2code/php-dev:7.2-fpm
+  variables:
+    XDEBUG_MODE: coverage
   script:
     - vendor/bin/infection --configuration=.infection.json -j$(nproc) -s --min-covered-msi=100
   only:
