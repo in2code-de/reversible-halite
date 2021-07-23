@@ -47,10 +47,10 @@ qa-psalm:
 	docker run --rm -it -u1000:1000 -v "$$PWD":/app -v "$$HOME/.composer/":/tmp/composer/ -v "$$HOME/.phive/":/tmp/phive/ in2code/php:7.2-fpm .project/phars/psalm --config=.psalm.xml
 
 qa-phpunit:
-	docker run --rm -it -u1000:1000 -v "$$PWD":/app -v "$$HOME/.composer/":/tmp/composer/ -v "$$HOME/.phive/":/tmp/phive/ in2code/php-dev:7.2-fpm vendor/bin/phpunit
+	docker run --rm -it -u1000:1000 -v "$$PWD":/app -v "$$HOME/.composer/":/tmp/composer/ -v "$$HOME/.phive/":/tmp/phive/ -e XDEBUG_MODE=coverage in2code/php-dev:7.2-fpm vendor/bin/phpunit
 
 qa-infection:
-	docker run --rm -it -u1000:1000 -v "$$PWD":/app -v "$$HOME/.composer/":/tmp/composer/ -v "$$HOME/.phive/":/tmp/phive/ in2code/php-dev:7.2-fpm vendor/bin/infection --configuration=.infection.json -j$$(nproc) -s --min-covered-msi=100
+	docker run --rm -it -u1000:1000 -v "$$PWD":/app -v "$$HOME/.composer/":/tmp/composer/ -v "$$HOME/.phive/":/tmp/phive/ -e XDEBUG_MODE=coverage in2code/php-dev:7.2-fpm vendor/bin/infection --configuration=.infection.json -j$$(nproc) -s --min-covered-msi=100
 
 # SETTINGS
 MAKEFLAGS += --silent
