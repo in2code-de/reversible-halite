@@ -29,7 +29,17 @@ install:
 bash:
 	docker run --rm -it -u1000:1000 -v "$$PWD":/app -v "$$HOME/.composer/":/tmp/composer/ -v "$$HOME/.phive/":/tmp/phive/ in2code/php-dev:7.2-fpm bash
 
-qa: qa-phpmd qa-phpstan qa-phpcs qa-phpcpd qa-psalm qa-phpunit qa-infection
+qa: qa-lint qa-composer qa-phpmd qa-phpstan qa-phpcs qa-phpcpd qa-psalm qa-phpunit qa-infection
+
+qa-lint:
+	docker run --rm -it -u1000:1000 -v "$$PWD":/app in2code/php:7.2-fpm bash -c "find . -path ./vendor -prune -false -o -type f -name '*.php' -print0 | xargs -0 -n1 -P$$(nproc 2> /dev/null || sysctl -n hw.ncpu) php -l -n > /dev/null"
+	docker run --rm -it -u1000:1000 -v "$$PWD":/app in2code/php:7.3-fpm bash -c "find . -path ./vendor -prune -false -o -type f -name '*.php' -print0 | xargs -0 -n1 -P$$(nproc 2> /dev/null || sysctl -n hw.ncpu) php -l -n > /dev/null"
+	docker run --rm -it -u1000:1000 -v "$$PWD":/app in2code/php:7.4-fpm bash -c "find . -path ./vendor -prune -false -o -type f -name '*.php' -print0 | xargs -0 -n1 -P$$(nproc 2> /dev/null || sysctl -n hw.ncpu) php -l -n > /dev/null"
+	docker run --rm -it -u1000:1000 -v "$$PWD":/app in2code/php:8.0-fpm bash -c "find . -path ./vendor -prune -false -o -type f -name '*.php' -print0 | xargs -0 -n1 -P$$(nproc 2> /dev/null || sysctl -n hw.ncpu) php -l -n > /dev/null"
+	docker run --rm -it -u1000:1000 -v "$$PWD":/app in2code/php:8.1-fpm bash -c "find . -path ./vendor -prune -false -o -type f -name '*.php' -print0 | xargs -0 -n1 -P$$(nproc 2> /dev/null || sysctl -n hw.ncpu) php -l -n > /dev/null"
+
+qa-composer:
+	docker run --rm -it -u1000:1000 -v "$$PWD":/app -v "$$HOME/.composer/":/tmp/composer/ -v "$$HOME/.phive/":/tmp/phive/ in2code/php:7.2-fpm composer validate --no-plugins
 
 qa-phpmd:
 	docker run --rm -it -u1000:1000 -v "$$PWD":/app -v "$$HOME/.composer/":/tmp/composer/ -v "$$HOME/.phive/":/tmp/phive/ in2code/php:7.2-fpm .project/phars/phpmd src,tests ansi .phpmd.xml
