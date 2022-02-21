@@ -10,7 +10,7 @@ build-composer:
     key: ${CI_COMMIT_REF_SLUG}
     paths:
       - /tmp/composer/
-  script: composer1 install
+  script: composer install
   artifacts:
     paths:
       - vendor/
