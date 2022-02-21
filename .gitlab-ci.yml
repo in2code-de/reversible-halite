@@ -2,7 +2,7 @@ stages:
   - build
   - test
 
-image: in2code/php:7.2-fpm
+image: in2code/php:7.4-fpm
 
 build-composer:
   stage: build
@@ -73,7 +73,7 @@ test-psalm:
 
 test-phpunit:
   stage: test
-  image: in2code/php-dev:7.2-fpm
+  image: in2code/php-dev:7.4-fpm
   variables:
     XDEBUG_MODE: coverage
   script:
@@ -88,7 +88,7 @@ test-phpunit:
 
 test-infection:
   stage: test
-  image: in2code/php-dev:7.2-fpm
+  image: in2code/php-dev:7.4-fpm
   variables:
     XDEBUG_MODE: coverage
   script:
