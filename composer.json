@@ -27,7 +27,8 @@
   "config": {
     "sort-packages": true,
     "allow-plugins": {
-      "ocramius/package-versions": true
+      "ocramius/package-versions": true,
+      "infection/extension-installer": true
     }
   },
   "autoload": {
@@ -46,7 +47,7 @@
     "source": "https://gitlab.com/co-stack.com/co-stack.com/php-packages/reversible_halite"
   },
   "require-dev": {
-    "infection/infection": "^0.15.3",
-    "phpunit/phpunit": "^8.5"
+    "infection/infection": "^0.25.3",
+    "phpunit/phpunit": "^9.5"
   }
 }

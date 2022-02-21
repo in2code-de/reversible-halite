@@ -23,44 +23,50 @@ help:
 
 install:
 	mkdir -p $$HOME/.phive/
-	docker run --rm -it -u1000:1000 -v "$$PWD":/app -v "$$HOME/.composer/":/tmp/composer/ -v "$$HOME/.phive/":/tmp/phive/ in2code/php:7.2-fpm composer1 install
-	docker run --rm -it -u1000:1000 -v "$$PWD":/app -v "$$HOME/.composer/":/tmp/composer/ -v "$$HOME/.phive/":/tmp/phive/ in2code/php:7.2-fpm phive install --force-accept-unsigned --trust-gpg-keys CF1A108D0E7AE720,31C7E470E2138192,4AA394086372C20A,12CE0F1D262429A5,C00543248C87FB13
+	docker run --rm -it -u1000:1000 -v "$$PWD":/app -v "$$HOME/.composer/":/tmp/composer/ -v "$$HOME/.phive/":/tmp/phive/ in2code/php:7.4-fpm composer install
+	docker run --rm -it -u1000:1000 -v "$$PWD":/app -v "$$HOME/.composer/":/tmp/composer/ -v "$$HOME/.phive/":/tmp/phive/ in2code/php:7.4-fpm phive install --force-accept-unsigned --trust-gpg-keys CF1A108D0E7AE720,31C7E470E2138192,4AA394086372C20A,12CE0F1D262429A5,C00543248C87FB13
 
 bash:
-	docker run --rm -it -u1000:1000 -v "$$PWD":/app -v "$$HOME/.composer/":/tmp/composer/ -v "$$HOME/.phive/":/tmp/phive/ in2code/php-dev:7.2-fpm bash
+	docker run --rm -it -u1000:1000 -v "$$PWD":/app -v "$$HOME/.composer/":/tmp/composer/ -v "$$HOME/.phive/":/tmp/phive/ in2code/php-dev:7.4-fpm bash
 
 qa: qa-lint qa-composer qa-phpmd qa-phpstan qa-phpcs qa-phpcpd qa-psalm qa-phpunit qa-infection
 
 qa-lint:
-	docker run --rm -it -u1000:1000 -v "$$PWD":/app in2code/php:7.2-fpm bash -c "find . -path ./vendor -prune -false -o -type f -name '*.php' -print0 | xargs -0 -n1 -P$$(nproc 2> /dev/null || sysctl -n hw.ncpu) php -l -n > /dev/null"
-	docker run --rm -it -u1000:1000 -v "$$PWD":/app in2code/php:7.3-fpm bash -c "find . -path ./vendor -prune -false -o -type f -name '*.php' -print0 | xargs -0 -n1 -P$$(nproc 2> /dev/null || sysctl -n hw.ncpu) php -l -n > /dev/null"
-	docker run --rm -it -u1000:1000 -v "$$PWD":/app in2code/php:7.4-fpm bash -c "find . -path ./vendor -prune -false -o -type f -name '*.php' -print0 | xargs -0 -n1 -P$$(nproc 2> /dev/null || sysctl -n hw.ncpu) php -l -n > /dev/null"
-	docker run --rm -it -u1000:1000 -v "$$PWD":/app in2code/php:8.0-fpm bash -c "find . -path ./vendor -prune -false -o -type f -name '*.php' -print0 | xargs -0 -n1 -P$$(nproc 2> /dev/null || sysctl -n hw.ncpu) php -l -n > /dev/null"
-	docker run --rm -it -u1000:1000 -v "$$PWD":/app in2code/php:8.1-fpm bash -c "find . -path ./vendor -prune -false -o -type f -name '*.php' -print0 | xargs -0 -n1 -P$$(nproc 2> /dev/null || sysctl -n hw.ncpu) php -l -n > /dev/null"
+	docker run --rm -it -u1000:1000 -v "$$PWD":/app in2code/php:7.2-fpm bash -c "find . -path ./vendor -prune -false -o -type f -name '*.php' -print0 | xargs -0 -n1 -P$$(nproc) php -l -n > /dev/null"
+	docker run --rm -it -u1000:1000 -v "$$PWD":/app in2code/php:7.3-fpm bash -c "find . -path ./vendor -prune -false -o -type f -name '*.php' -print0 | xargs -0 -n1 -P$$(nproc) php -l -n > /dev/null"
+	docker run --rm -it -u1000:1000 -v "$$PWD":/app in2code/php:7.4-fpm bash -c "find . -path ./vendor -prune -false -o -type f -name '*.php' -print0 | xargs -0 -n1 -P$$(nproc) php -l -n > /dev/null"
+	docker run --rm -it -u1000:1000 -v "$$PWD":/app in2code/php:8.0-fpm bash -c "find . -path ./vendor -prune -false -o -type f -name '*.php' -print0 | xargs -0 -n1 -P$$(nproc) php -l -n > /dev/null"
+	docker run --rm -it -u1000:1000 -v "$$PWD":/app in2code/php:8.1-fpm bash -c "find . -path ./vendor -prune -false -o -type f -name '*.php' -print0 | xargs -0 -n1 -P$$(nproc) php -l -n > /dev/null"
 
 qa-composer:
-	docker run --rm -it -u1000:1000 -v "$$PWD":/app -v "$$HOME/.composer/":/tmp/composer/ -v "$$HOME/.phive/":/tmp/phive/ in2code/php:7.2-fpm composer validate --no-plugins
+	docker run --rm -it -u1000:1000 -v "$$PWD":/app -v "$$HOME/.composer/":/tmp/composer/ -v "$$HOME/.phive/":/tmp/phive/ in2code/php:7.4-fpm composer validate --strict
 
 qa-phpmd:
-	docker run --rm -it -u1000:1000 -v "$$PWD":/app -v "$$HOME/.composer/":/tmp/composer/ -v "$$HOME/.phive/":/tmp/phive/ in2code/php:7.2-fpm .project/phars/phpmd src,tests ansi .phpmd.xml
+	docker run --rm -it -u1000:1000 -v "$$PWD":/app -v "$$HOME/.composer/":/tmp/composer/ -v "$$HOME/.phive/":/tmp/phive/ in2code/php:7.4-fpm .project/phars/phpmd src,tests ansi .phpmd.xml
 
 qa-phpstan:
-	docker run --rm -it -u1000:1000 -v "$$PWD":/app -v "$$HOME/.composer/":/tmp/composer/ -v "$$HOME/.phive/":/tmp/phive/ in2code/php:7.2-fpm .project/phars/phpstan analyse -c .phpstan.neon
+	docker run --rm -it -u1000:1000 -v "$$PWD":/app -v "$$HOME/.composer/":/tmp/composer/ -v "$$HOME/.phive/":/tmp/phive/ in2code/php:7.4-fpm .project/phars/phpstan analyse -c .phpstan.neon
 
 qa-phpcs:
-	docker run --rm -it -u1000:1000 -v "$$PWD":/app -v "$$HOME/.composer/":/tmp/composer/ -v "$$HOME/.phive/":/tmp/phive/ in2code/php:7.2-fpm .project/phars/phpcs
+	docker run --rm -it -u1000:1000 -v "$$PWD":/app -v "$$HOME/.composer/":/tmp/composer/ -v "$$HOME/.phive/":/tmp/phive/ in2code/php:7.4-fpm .project/phars/phpcs
 
 qa-phpcpd:
-	docker run --rm -it -u1000:1000 -v "$$PWD":/app -v "$$HOME/.composer/":/tmp/composer/ -v "$$HOME/.phive/":/tmp/phive/ in2code/php:7.2-fpm .project/phars/phpcpd --fuzzy --progress --ansi src/
+	docker run --rm -it -u1000:1000 -v "$$PWD":/app -v "$$HOME/.composer/":/tmp/composer/ -v "$$HOME/.phive/":/tmp/phive/ in2code/php:7.4-fpm .project/phars/phpcpd --fuzzy --progress --ansi src/
 
 qa-psalm:
-	docker run --rm -it -u1000:1000 -v "$$PWD":/app -v "$$HOME/.composer/":/tmp/composer/ -v "$$HOME/.phive/":/tmp/phive/ in2code/php:7.2-fpm .project/phars/psalm --config=.psalm.xml
+	docker run --rm -it -u1000:1000 -v "$$PWD":/app -v "$$HOME/.composer/":/tmp/composer/ -v "$$HOME/.phive/":/tmp/phive/ in2code/php:7.4-fpm .project/phars/psalm --config=.psalm.xml
 
 qa-phpunit:
-	docker run --rm -it -u1000:1000 -v "$$PWD":/app -v "$$HOME/.composer/":/tmp/composer/ -v "$$HOME/.phive/":/tmp/phive/ -e XDEBUG_MODE=coverage in2code/php-dev:7.2-fpm vendor/bin/phpunit
+	docker run --rm -it -u1000:1000 -v "$$PWD":/app -v "$$HOME/.composer/":/tmp/composer/ -v "$$HOME/.phive/":/tmp/phive/ -e XDEBUG_MODE=coverage in2code/php-dev:7.4-fpm vendor/bin/phpunit
+
+qa-phpunit-coverage:
+	docker run --rm -it -u1000:1000 -v "$$PWD":/app -v "$$HOME/.composer/":/tmp/composer/ -v "$$HOME/.phive/":/tmp/phive/ -e XDEBUG_MODE=coverage in2code/php-dev:7.4-fpm vendor/bin/phpunit --coverage-text
 
 qa-infection:
-	docker run --rm -it -u1000:1000 -v "$$PWD":/app -v "$$HOME/.composer/":/tmp/composer/ -v "$$HOME/.phive/":/tmp/phive/ -e XDEBUG_MODE=coverage in2code/php-dev:7.2-fpm vendor/bin/infection --configuration=.infection.json -j$$(nproc) -s --min-covered-msi=100
+	docker run --rm -it -u1000:1000 -v "$$PWD":/app -v "$$HOME/.composer/":/tmp/composer/ -v "$$HOME/.phive/":/tmp/phive/ -e XDEBUG_MODE=coverage in2code/php-dev:7.4-fpm vendor/bin/infection --configuration=.infection.json -j$$(nproc) -s --min-covered-msi=100
+
+fix-phpcbf:
+	docker run --rm -it -u1000:1000 -v "$$PWD":/app -v "$$HOME/.composer/":/tmp/composer/ -v "$$HOME/.phive/":/tmp/phive/ in2code/php:7.4-fpm ./.project/phars/phpcbf
 
 # SETTINGS
 MAKEFLAGS += --silent
