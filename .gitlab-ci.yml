@@ -49,7 +49,7 @@ build-phive:
     key: ${CI_COMMIT_REF_SLUG}
     paths:
       - /tmp/phive
-  script: phive install --force-accept-unsigned --trust-gpg-keys CF1A108D0E7AE720,31C7E470E2138192,4AA394086372C20A,12CE0F1D262429A5,C00543248C87FB13
+  script: phive install --force-accept-unsigned --trust-gpg-keys CF1A108D0E7AE720,31C7E470E2138192,4AA394086372C20A,12CE0F1D262429A5,C00543248C87FB13,9093F8B32E4815AA,5E6DDE998AB73B8E
   artifacts:
     paths:
       - .project/phars/
