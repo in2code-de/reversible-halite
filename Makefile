@@ -37,6 +37,8 @@ qa-lint:
 	docker run --rm -it -u1000:1000 -v "$$PWD":/app in2code/php:7.4-fpm bash -c "find . -path ./vendor -prune -false -o -type f -name '*.php' -print0 | xargs -0 -n1 -P$$(nproc) php -l -n > /dev/null"
 	docker run --rm -it -u1000:1000 -v "$$PWD":/app in2code/php:8.0-fpm bash -c "find . -path ./vendor -prune -false -o -type f -name '*.php' -print0 | xargs -0 -n1 -P$$(nproc) php -l -n > /dev/null"
 	docker run --rm -it -u1000:1000 -v "$$PWD":/app in2code/php:8.1-fpm bash -c "find . -path ./vendor -prune -false -o -type f -name '*.php' -print0 | xargs -0 -n1 -P$$(nproc) php -l -n > /dev/null"
+	docker run --rm -it -u1000:1000 -v "$$PWD":/app in2code/php:8.2-fpm bash -c "find . -path ./vendor -prune -false -o -type f -name '*.php' -print0 | xargs -0 -n1 -P$$(nproc) php -l -n > /dev/null"
+	docker run --rm -it -u1000:1000 -v "$$PWD":/app in2code/php:8.3-fpm bash -c "find . -path ./vendor -prune -false -o -type f -name '*.php' -print0 | xargs -0 -n1 -P$$(nproc) php -l -n > /dev/null"
 
 qa-composer:
 	docker run --rm -it -u1000:1000 -v "$$PWD":/app -v "$$HOME/.composer/":/tmp/composer/ -v "$$HOME/.phive/":/tmp/phive/ in2code/php:7.4-fpm composer validate --strict

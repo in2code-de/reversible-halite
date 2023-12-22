@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <phive xmlns="https://phar.io/phive">
-  <phar name="phpmd" version="^2.10" installed="2.10.1" location="./.project/phars/phpmd" copy="true"/>
-  <phar name="phpstan" version="^0.12.81" installed="0.12.88" location="./.project/phars/phpstan" copy="true"/>
-  <phar name="phpcs" version="^3.5.8" installed="3.6.0" location="./.project/phars/phpcs" copy="true"/>
+  <phar name="phpmd" version="^2.10" installed="2.15.0" location="./.project/phars/phpmd" copy="true"/>
+  <phar name="phpstan" version="^0.12.81" installed="0.12.100" location="./.project/phars/phpstan" copy="true"/>
+  <phar name="phpcs" version="^3.5.8" installed="3.8.0" location="./.project/phars/phpcs" copy="true"/>
   <phar name="phpcpd" version="^4.1.0" installed="4.1.0" location="./.project/phars/phpcpd" copy="true"/>
-  <phar name="psalm" version="^4.7.0" installed="4.7.3" location="./.project/phars/psalm" copy="true"/>
-  <phar name="phpcbf" version="^3.5.8" installed="3.6.0" location="./.project/phars/phpcbf" copy="true"/>
-  <phar name="composer-normalize" version="^2.14.0" installed="2.14.0" location="./.project/phars/composer-normalize" copy="true"/>
+  <phar name="psalm" version="^4.7.0" installed="4.30.0" location="./.project/phars/psalm" copy="true"/>
+  <phar name="phpcbf" version="^3.5.8" installed="3.8.0" location="./.project/phars/phpcbf" copy="true"/>
+  <phar name="composer-normalize" version="^2.14.0" installed="2.41.1" location="./.project/phars/composer-normalize" copy="true"/>
 </phive>
