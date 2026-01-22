@@ -1,3 +1,11 @@
+> **📦 Migration Notice**  
+> This package is a fork from https://gitlab.com/co-stack.com/co-stack.com/php-packages/reversible-halite
+> It is now maintained by [in2code GmbH](https://www.in2code.de).
+>
+> - **Old location:** `gitlab.com/co-stack.com/co-stack.com/php-packages/reversible-halite`
+> - **New location:** `github.com/in2code-de/reversible-halite`
+> - **Composer name:** `co-stack/reversible-halite` (unchanged)
+
 # co-stack/reversible-halite - Reversible functions for encryption and authentication
 
 [![pipeline status](https://gitlab.com/co-stack.com/co-stack.com/php-packages/reversible-halite/badges/master/pipeline.svg)](https://gitlab.com/co-stack.com/co-stack.com/php-packages/reversible/-/commits/master)
