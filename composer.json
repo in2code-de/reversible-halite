@@ -1,7 +1,7 @@
 {
-  "name": "co-stack/reversible-halite",
+  "name": "in2code/reversible-halite",
   "type": "library",
-  "description": "Provides portable reversible encryption functions based on paragonie/halite, an advanced security library",
+  "description": "This is a fork of co-stack/reversible-halite. Provides portable reversible encryption functions based on paragonie/halite, an advanced security library",
   "keywords": [
     "reversible",
     "reversible queue",
